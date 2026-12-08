@@ -20,6 +20,17 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY server/ ./
 COPY player/ /app/player/
 
+# The version comes from the git tag: CI passes VERSION (v0.8.0 -> 0.8.0). It is written into
+# player/version.js, which the server, dashboard and player all read, and into package.json.
+# Left empty (a plain local build), the repository's placeholder version stays.
+ARG VERSION=
+RUN if [ -n "$VERSION" ]; then \
+      echo "$VERSION" | grep -Eq '^[0-9A-Za-z.+-]+$' || { echo "Invalid VERSION: $VERSION" >&2; exit 1; }; \
+      sed -i "s/this, '[^']*')/this, '$VERSION')/" /app/player/version.js; \
+      grep -q "this, '$VERSION')" /app/player/version.js || { echo "Could not stamp player/version.js" >&2; exit 1; }; \
+      npm pkg set "version=$VERSION"; \
+    fi
+
 RUN mkdir -p /data && chown -R node:node /data
 VOLUME /data
 

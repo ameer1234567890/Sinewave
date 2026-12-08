@@ -1,6 +1,6 @@
 {
   "name": "sinewave-server",
-  "version": "0.7.0",
+  "version": "0.0.0-dev",
   "private": true,
   "description": "CMS server for Sinewave",
   "type": "module",

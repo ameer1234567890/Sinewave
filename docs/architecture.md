@@ -38,7 +38,7 @@ SQLite comfortably handles the write load of hundreds of screens (heartbeats, st
 | `pairing_requests` | Short-lived codes shown by unpaired players. |
 | `settings` | Server-wide values, such as the session signing secret. |
 
-The app version lives in `player/version.js`, loaded by the player, the dashboard and the server, so all three report the same number. Players send theirs in their `status` message, and the dashboard flags a screen running an older version. The manifest carries screen-wide `display` options (today just `showVersion`, from the `settings` table), so changing one reaches every screen like a content change.
+The app version lives in `player/version.js`, loaded by the player, the dashboard and the server, so all three report the same number. The file holds a placeholder (`0.0.0-dev`); the Docker build stamps the real version from the git tag into it and into `server/package.json`. Players send theirs in their `status` message, and the dashboard flags a screen running an older version. The manifest carries screen-wide `display` options (today just `showVersion`, from the `settings` table), so changing one reaches every screen like a content change.
 
 New media (uploads, web pages and slides) is appended to the playlist named `Default` by `server/src/defaultPlaylist.js`, which creates it when missing; screens playing it get a `content-changed` push.
 

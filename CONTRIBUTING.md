@@ -71,22 +71,22 @@ There is no linter yet, so please match the code around you:
 
 ## Version numbers
 
-Sinewave has **one** version number for the server, the dashboard and the player. It lives in [`player/version.js`](player/version.js), and `server/package.json` repeats it (a unit test checks they match). The dashboard shows it in the sidebar, and screens show it small in a corner.
+Sinewave has **one** version number for the server, the dashboard and the player, and it comes from the **git tag**. The dashboard shows it in the sidebar, and screens show it small in a corner.
 
-**Every pull request bumps the version**, so anyone can tell which build they are running:
+**You don't change it in pull requests.** In the repository, [`player/version.js`](player/version.js) and `server/package.json` hold a placeholder (`0.0.0-dev`). When the Docker image is built, the tag (`v0.8.0` → `0.8.0`) is written into both files, so the server, dashboard and player all report the same number. Builds that aren't a tag show `0.0.0-dev` followed by the commit, for example `0.0.0-dev.a1b2c3d` for the `latest` image.
+
+**Releasing** (maintainers): open the **Release** workflow under the Actions tab, click **Run workflow** and type the new version, for example `0.8.0`. It tags that commit of `main` as `v0.8.0`, publishes a [GitHub release](https://github.com/elliottmarter/Sinewave/releases) with notes listing the merged pull requests, and publishes the Docker image as `0.8.0` and `0.8` as well as `latest`. Creating a release by hand on GitHub with a new `v` tag does the same.
+
+Choosing the number:
 
 - Bug fixes and small tweaks bump the last number: `0.4.0` → `0.4.1`.
 - New features bump the middle number and reset the last: `0.4.1` → `0.5.0`.
 - The first number stays `0` until Sinewave is ready for general use.
 
-Change it in both `player/version.js` and `server/package.json`. A **Version bumped** check on each pull request reminds you if you forget. If two pull requests pick the same number, the one merged second takes the next number up.
-
-When a version bump lands on `main`, the **Release** workflow tags it (`v0.5.1`, for example), publishes a [GitHub release](https://github.com/elliottmarter/Sinewave/releases) with notes listing the merged pull requests, and publishes the Docker image under that version number as well as `latest`.
-
 ## Opening a pull request
 
 1. Fork the repository and create a branch from `main` (for example `fix-video-looping`).
-2. Make your change, bump the version (see above), and run `cd server && npm test`.
+2. Make your change and run `cd server && npm test`.
 3. Open a pull request against `main`. The template will ask what changed and how you tested it. Screenshots help a lot for anything visual.
 4. Checks run automatically. If one fails, click **Details** next to it to see why, push a fix to the same branch, and the pull request updates itself.
 

@@ -13,12 +13,14 @@ migrate();
 
 const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
-test('the version is a plain x.y.z number', () => {
-  assert.match(VERSION, /^\d+\.\d+\.\d+$/);
+// The repository holds a placeholder; the Docker build stamps the real version from the git tag
+// (see the Dockerfile). Whatever it is, it must be safe to put in a file name, a URL and a label.
+test('the version is a non-empty string of letters, digits and . + -', () => {
+  assert.match(VERSION, /^[0-9A-Za-z.+-]+$/);
 });
 
 test('server/package.json has the same version as player/version.js', () => {
-  assert.equal(pkg.version, VERSION, 'Bump "version" in server/package.json to match player/version.js');
+  assert.equal(pkg.version, VERSION, 'package.json and player/version.js must hold the same (placeholder) version');
 });
 
 test('screens show the version by default, and the setting turns it off and on', async () => {

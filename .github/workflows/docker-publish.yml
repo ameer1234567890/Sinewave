@@ -2,6 +2,8 @@
 # - Every push to main publishes ghcr.io/<owner>/sinewave:latest (plus a sha tag).
 # - Tags like v1.2.3 also publish :1.2.3 and :1.2. The Release workflow creates these tags and
 #   starts this build for each new version.
+# - The version shown in the dashboard and on screens comes from the tag: v1.2.3 is built as
+#   1.2.3. Builds that aren't a tag (main, pull requests) are 0.0.0-dev.<short commit>.
 # - Pull requests build the image to check it, without publishing.
 name: Docker image
 
@@ -25,6 +27,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Version
+        id: version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="0.0.0-dev.${GITHUB_SHA::7}"
+          fi
+          echo "Building version $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Image name
         id: name
@@ -62,5 +75,6 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: VERSION=${{ steps.version.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
