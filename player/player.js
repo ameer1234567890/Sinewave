@@ -17,6 +17,8 @@
   const POLL_CONNECTED_MS = 5 * 60_000; // safety net while the socket is up
   const POLL_DISCONNECTED_MS = 30_000; // fallback while the socket is down
   const PAIR_POLL_MS = 3_000;
+  const UPDATE_KEY = 'sinewave.updateReload';
+  const UPDATE_RETRY_MS = 60 * 60_000; // after a reload that didn't bring the new version, wait this long
 
   const cfg = window.SINEWAVE_CONFIG || {};
   const params = new URLSearchParams(location.search);
@@ -146,6 +148,32 @@
     pair().then(run);
   }
 
+  // ---------- updates ----------
+
+  /**
+   * When the server runs a different version than this page, reload so the screen picks up the
+   * new player (the service worker fetches fresh files while online). If a reload didn't bring
+   * the new version, for instance because a cache kept serving the old files, don't try again
+   * for an hour instead of reloading in a loop. Returns true when it reloads.
+   */
+  function reloadIfOutdated(serverVersion) {
+    if (typeof serverVersion !== 'string' || !serverVersion) return false;
+    if (serverVersion === PLAYER_VERSION) {
+      storage.removeItem(UPDATE_KEY);
+      return false;
+    }
+    try {
+      const last = JSON.parse(storage.getItem(UPDATE_KEY) || 'null');
+      if (last?.version === serverVersion && Date.now() - last.at < UPDATE_RETRY_MS) return false;
+    } catch {
+      // A damaged record is the same as none.
+    }
+    storage.setItem(UPDATE_KEY, JSON.stringify({ version: serverVersion, at: Date.now() }));
+    log(`server is ${serverVersion}, player is ${PLAYER_VERSION}: reloading`);
+    location.reload();
+    return true;
+  }
+
   // ---------- sync ----------
 
   async function sync() {
@@ -160,6 +188,7 @@
       if (res.status === 304) return;
       if (!res.ok) throw new Error(`manifest HTTP ${res.status}`);
       const manifest = await res.json();
+      if (reloadIfOutdated(manifest.appVersion)) return;
       if (manifest.version !== state.manifest?.version) {
         log('new manifest', manifest.version);
         await cacheMedia(manifest);
@@ -244,7 +273,8 @@
       } catch {
         return;
       }
-      if (msg.type === 'content-changed') sync();
+      if (msg.type === 'hello') reloadIfOutdated(msg.version);
+      else if (msg.type === 'content-changed') sync();
       else if (msg.type === 'reload') location.reload();
       else if (msg.type === 'unpaired') unpair();
     };

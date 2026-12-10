@@ -1,6 +1,7 @@
 import { WebSocketServer } from 'ws';
 import { query } from './db.js';
 import { screenFromToken } from './auth.js';
+import { VERSION } from './version.js';
 
 /**
  * Keeps one WebSocket per connected player and pushes change notifications to them.
@@ -81,7 +82,7 @@ class Hub {
       if (!set.size) this.sockets.delete(id);
       touch(id).catch(() => {});
     });
-    ws.send(JSON.stringify({ type: 'hello', screenId: id }));
+    ws.send(JSON.stringify({ type: 'hello', screenId: id, version: VERSION }));
   }
 
   isConnected(screenId) {

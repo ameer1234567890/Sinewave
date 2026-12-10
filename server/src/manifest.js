@@ -1,7 +1,7 @@
 import { query } from './db.js';
 import { sha256 } from './util.js';
 import { DEFAULT_SLIDE_SECONDS, slideContent } from './slides.js';
-import { showVersionOnScreens } from './version.js';
+import { VERSION, showVersionOnScreens } from './version.js';
 
 export const DEFAULT_IMAGE_SECONDS = 10;
 export const DEFAULT_WEB_SECONDS = 30;
@@ -66,6 +66,7 @@ export async function buildManifest(screen) {
   }
   // Screen-wide display options. Part of the body, so changing one updates every screen.
   const display = { showVersion: showVersionOnScreens() };
-  const body = { screen: { id: screen.id, name: screen.name }, display, playlist };
+  // The app version rides in the manifest so a screen running an older player notices an update (it reloads itself).
+  const body = { appVersion: VERSION, screen: { id: screen.id, name: screen.name }, display, playlist };
   return { version: sha256(JSON.stringify(body)).slice(0, 16), generatedAt: new Date().toISOString(), ...body };
 }

@@ -314,10 +314,11 @@ function updateScreenCard(el, s, playlists) {
   el.querySelector('.dot').classList.toggle('on', s.online);
   el.querySelector('.status-text').textContent = s.online ? 'Online' : 'Offline';
   const conn = s.online ? (s.connected ? 'Live connection' : 'Polling') : `Last seen ${timeAgo(s.lastSeenAt)}`;
-  // Which version the screen is running, flagged when it's behind the server (a Reload fixes that).
+  // Which version the screen is running, flagged when it's behind the server. Online screens reload
+  // themselves after an update; one that couldn't (or is still on its way) can be reloaded by hand.
   const behind = s.playerVersion && s.playerVersion !== settings.version;
   el.querySelector('.screen-conn').textContent = s.playerVersion
-    ? `${conn} · v${s.playerVersion}${behind ? ` (server is v${settings.version}, press Reload)` : ''}`
+    ? `${conn} · v${s.playerVersion}${behind ? ` (server is v${settings.version}, it reloads itself when it can, or press Reload)` : ''}`
     : conn;
   el.querySelector('.now-name').textContent = s.nowPlaying || '—';
   const badge = el.querySelector('.live-badge');

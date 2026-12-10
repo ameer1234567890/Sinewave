@@ -73,6 +73,7 @@ The server pings each socket every 30 seconds and drops dead ones. A screen coun
 The socket also carries:
 
 - `reload` (server to player): restart the player page.
+- `hello` (server to player, on connect): carries the server's version. The manifest carries it too (`appVersion`). A player whose own version differs reloads itself, so screens pick up an update without anyone pressing Reload; if the reload doesn't change its version, it waits an hour before trying again rather than looping.
 - `unpaired` (server to player): the screen was removed.
 - `status` (player to server): what's playing now and the player version, shown in the dashboard.
 
