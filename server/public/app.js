@@ -8,6 +8,30 @@ const dialog = document.getElementById('dialog');
 let me = null;
 // App version and screen-wide settings, from /api/settings.
 let settings = { version: window.SINEWAVE_VERSION, showVersionOnScreens: true };
+
+const REPO_URL = 'https://github.com/elliottmarter/Sinewave';
+
+/**
+ * The version in the sidebar footer, linked to where it lives on GitHub: a released version
+ * (0.8.0) to its git tag (v0.8.0), a dev build (0.0.0-dev.a1b2c3d) to its commit. A plain
+ * 0.0.0-dev (running from source) has nothing to link to.
+ */
+function renderAppVersion() {
+  const el = document.getElementById('app-version');
+  const version = String(settings.version);
+  const dev = /^0\.0\.0-dev(?:\.([0-9a-f]{7,40}))?$/.exec(version);
+  const url = dev
+    ? dev[1] && `${REPO_URL}/commit/${dev[1]}`
+    : /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?$/.test(version) && `${REPO_URL}/releases/tag/v${version}`;
+  el.replaceChildren('Sinewave ');
+  if (!url) return el.append(`v${version}`);
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = `v${version}`;
+  el.append(link);
+}
 const isSuper = () => me?.role === 'super_admin';
 const ROLE_NAMES = { super_admin: 'Super admin', standard: 'Standard' };
 
@@ -225,7 +249,7 @@ async function startApp(user) {
   document.querySelectorAll('[data-super]').forEach((el) => (el.hidden = !isSuper()));
   if (!isSuper() && location.hash === '#/users') location.hash = '#/screens';
   settings = await api('/settings').catch(() => settings);
-  document.getElementById('app-version').textContent = `Sinewave v${settings.version}`;
+  renderAppVersion();
   document.getElementById('login').hidden = true;
   document.getElementById('app').hidden = false;
   await route();
