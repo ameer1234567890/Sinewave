@@ -15,12 +15,13 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { config } from './config.js';
 import { query } from './db.js';
+import { REPO_URL } from './repo.js';
 
 const FETCH_TIMEOUT_MS = 15_000;
 const SCREENSHOT_TIMEOUT_MS = 45_000;
 const MAX_HTML_BYTES = 2 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-const USER_AGENT = 'Sinewave/0.1 (digital signage; +https://github.com/elliottmarter/Sinewave)';
+const USER_AGENT = `Sinewave/0.1 (digital signage${REPO_URL ? `; +${REPO_URL}` : ''})`;
 const IMAGE_EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'image/avif': '.avif' };
 
 const CHROMIUM_CANDIDATES = ['/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'];

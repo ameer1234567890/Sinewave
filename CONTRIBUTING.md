@@ -71,7 +71,7 @@ There is no linter yet, so please match the code around you:
 
 ## Version numbers
 
-Sinewave has **one** version number for the server, the dashboard and the player, and it comes from the **git tag**. The dashboard shows it in the sidebar (linked to its tag or commit on GitHub), and screens show it small in a corner.
+Sinewave has **one** version number for the server, the dashboard and the player, and it comes from the **git tag**. The dashboard shows it in the sidebar (linked to its tag or commit in the repository named by `repository` in `server/package.json`; Docker builds from CI use the repository they were built from, so a fork links to itself), and screens show it small in a corner.
 
 **You don't change it in pull requests.** In the repository, [`player/version.js`](player/version.js) and `server/package.json` hold a placeholder (`0.0.0-dev`). When the Docker image is built, the tag (`v0.8.0` → `0.8.0`) is written into both files, so the server, dashboard and player all report the same number. Builds that aren't a tag show `0.0.0-dev` followed by the commit, for example `0.0.0-dev.a1b2c3d` for the `latest` image.
 

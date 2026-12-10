@@ -3,6 +3,7 @@
   "version": "0.0.0-dev",
   "private": true,
   "description": "CMS server for Sinewave",
+  "repository": "https://github.com/ameer1234567890/Sinewave",
   "type": "module",
   "main": "src/index.js",
   "scripts": {

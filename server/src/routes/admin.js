@@ -12,6 +12,7 @@ import { tryAddToDefaultPlaylist } from '../defaultPlaylist.js';
 import { mediaUrl } from '../manifest.js';
 import { normalizeSlideOptions, slideContent, slidesUsingImage } from '../slides.js';
 import { isPreviewPending, previewUrl, queuePreview } from '../webpreview.js';
+import { REPO_URL } from '../repo.js';
 import { VERSION, setShowVersionOnScreens, showVersionOnScreens } from '../version.js';
 import { HttpError, isUuid, normalizeCode, randomToken, sha256, uuid } from '../util.js';
 
@@ -337,7 +338,7 @@ admin.delete('/playlists/:id', async (req, res) => {
 // ---------- Settings ----------
 
 function settings() {
-  return { version: VERSION, showVersionOnScreens: showVersionOnScreens() };
+  return { version: VERSION, repoUrl: REPO_URL, showVersionOnScreens: showVersionOnScreens() };
 }
 
 admin.get('/settings', (_req, res) => {

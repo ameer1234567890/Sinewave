@@ -31,6 +31,14 @@ RUN if [ -n "$VERSION" ]; then \
       npm pkg set "version=$VERSION"; \
     fi
 
+# The repository the version links to (the "repository" in package.json). CI passes the repository
+# it builds, so an image built from a fork links to the fork. Left empty, package.json's stays.
+ARG REPO_URL=
+RUN if [ -n "$REPO_URL" ]; then \
+      echo "$REPO_URL" | grep -Eq '^https://[A-Za-z0-9._~/-]+$' || { echo "Invalid REPO_URL: $REPO_URL" >&2; exit 1; }; \
+      npm pkg set "repository=$REPO_URL"; \
+    fi
+
 RUN mkdir -p /data && chown -R node:node /data
 VOLUME /data
 
