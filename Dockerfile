@@ -43,8 +43,10 @@ RUN mkdir -p /data && chown -R node:node /data
 VOLUME /data
 
 EXPOSE 8080
+# Checks the port the app really listens on: PORT is read from the container's environment each
+# time the check runs, so a PORT set in docker-compose.yml (or `docker run -e`) is followed.
 HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1
+  CMD wget -qO- "http://127.0.0.1:${PORT:-8080}/healthz" >/dev/null || exit 1
 
 # Starts as root only long enough to give /data to PUID:PGID, then drops to that user.
 CMD ["node", "--disable-warning=ExperimentalWarning", "src/start.js"]
