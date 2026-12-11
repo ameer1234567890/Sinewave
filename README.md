@@ -48,7 +48,7 @@ You need Docker with Compose. Sinewave is a single container with no separate da
 ```yaml
 services:
   sinewave:
-    image: ghcr.io/elliottmarter/sinewave:latest
+    image: ghcr.io/ameer1234567890/sinewave:latest
     container_name: sinewave
     restart: unless-stopped
     ports:
@@ -137,7 +137,7 @@ See [docs/architecture.md](docs/architecture.md) for how the pieces fit together
 To build and run from source instead of the published image:
 
 ```sh
-git clone https://github.com/elliottmarter/Sinewave.git sinewave
+git clone https://github.com/ameer1234567890/Sinewave.git sinewave
 cd sinewave
 cp .env.example .env        # then set ADMIN_PASSWORD
 docker compose up -d --build

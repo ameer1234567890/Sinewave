@@ -5,15 +5,15 @@ Thanks for helping out! Bug reports, ideas, docs fixes and code are all welcome.
 ## Before you start
 
 - **Small fixes** (typos, obvious bugs, docs): just open a pull request.
-- **Bigger changes** (new features, new dependencies, changes to the database or the player): please [open an issue](https://github.com/elliottmarter/Sinewave/issues/new/choose) first so we can agree on the approach before you spend time on it.
-- **Security problems**: please don't open a public issue. Use [private vulnerability reporting](https://github.com/elliottmarter/Sinewave/security/advisories/new) instead.
+- **Bigger changes** (new features, new dependencies, changes to the database or the player): please [open an issue](https://github.com/ameer1234567890/Sinewave/issues/new/choose) first so we can agree on the approach before you spend time on it.
+- **Security problems**: please don't open a public issue. Use [private vulnerability reporting](https://github.com/ameer1234567890/Sinewave/security/advisories/new) instead.
 
 ## Running Sinewave locally
 
 You need **Node.js 22.13 or newer** (it has SQLite built in, so there is no database to install).
 
 ```sh
-git clone https://github.com/elliottmarter/Sinewave.git sinewave
+git clone https://github.com/ameer1234567890/Sinewave.git sinewave
 cd sinewave/server
 npm install
 npm run dev        # restarts on file changes; data goes in server/data/
@@ -75,7 +75,7 @@ Sinewave has **one** version number for the server, the dashboard and the player
 
 **You don't change it in pull requests.** In the repository, [`player/version.js`](player/version.js) and `server/package.json` hold a placeholder (`0.0.0-dev`). When the Docker image is built, the tag (`v0.8.0` → `0.8.0`) is written into both files, so the server, dashboard and player all report the same number. Builds that aren't a tag show `0.0.0-dev` followed by the commit, for example `0.0.0-dev.a1b2c3d` for the `latest` image.
 
-**Releasing** (maintainers): open the **Release** workflow under the Actions tab, click **Run workflow** and type the new version, for example `0.8.0`. It tags that commit of `main` as `v0.8.0`, publishes a [GitHub release](https://github.com/elliottmarter/Sinewave/releases) with notes listing the merged pull requests, and publishes the Docker image as `0.8.0` and `0.8` as well as `latest`. Creating a release by hand on GitHub with a new `v` tag does the same.
+**Releasing** (maintainers): open the **Release** workflow under the Actions tab, click **Run workflow** and type the new version, for example `0.8.0`. It tags that commit of `main` as `v0.8.0`, publishes a [GitHub release](https://github.com/ameer1234567890/Sinewave/releases) with notes listing the merged pull requests, and publishes the Docker image as `0.8.0` and `0.8` as well as `latest`. Creating a release by hand on GitHub with a new `v` tag does the same.
 
 Choosing the number:
 
