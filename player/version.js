@@ -4,7 +4,7 @@
  *
  * In the repository it is only a placeholder. The real number comes from the git tag
  * (v0.8.0 -> 0.8.0): the Docker build stamps it into this file and into server/package.json
- * (see the Dockerfile and CONTRIBUTING.md). Don't change it in pull requests.
+ * (see the Dockerfile and the README). Don't change it in pull requests.
  */
 (function (root, version) {
   if (typeof module === 'object' && module.exports) module.exports = version;

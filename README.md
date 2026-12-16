@@ -150,6 +150,16 @@ cd server && npm install
 npm run dev                 # data goes in ./data unless DATA_DIR is set
 ```
 
+### Versions and releases
+
+Sinewave has one version number for the server, the dashboard and the player, and it comes from the **git tag**. The dashboard shows it in the sidebar, linked to its release in the repository named by `repository` in `server/package.json`, and screens show it small in a corner.
+
+In the repository, `player/version.js` and `server/package.json` only hold a placeholder (`0.0.0-dev`), so **don't change the version in a pull request**. A local build shows `0.0.0-dev`.
+
+To release, push a tag like `v0.8.0` (or create a release with a new tag on GitHub). Only tags publish images: the build writes `0.8.0` into the app and publishes `ghcr.io/<owner>/sinewave:0.8.0` and `:0.8`, plus `:latest` unless the tag is a pre-release such as `v0.8.0-rc.1`. A tag that isn't a version fails the build with a message instead of publishing. Online screens reload themselves after the server is updated.
+
+Choosing the number: bug fixes bump the last number (`0.4.0` to `0.4.1`), new features bump the middle one and reset the last (`0.4.1` to `0.5.0`), and the first stays `0` until Sinewave is ready for general use.
+
 ### Tests
 
 Unit tests (slides, web previews, the Default playlist, migrations): `cd server && npm test`.
@@ -173,7 +183,9 @@ Early development. The MVP above works end to end, but there is no scheduling, m
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run Sinewave locally, run the tests and open a pull request. Please open an issue to discuss larger changes before starting work.
+Issues and pull requests are welcome. Small fixes (typos, obvious bugs, docs) can go straight to a pull request; please [open an issue](https://github.com/ameer1234567890/Sinewave/issues/new) first for bigger changes (new features, new dependencies, changes to the database or the player). For security problems, don't open a public issue: use [private vulnerability reporting](https://github.com/ameer1234567890/Sinewave/security/advisories/new).
+
+Please match the code around you: modern JavaScript with ES modules, no TypeScript and no build step, two-space indentation, single quotes and semicolons. Keep dependencies to a minimum. Database changes go in a **new** numbered file in `server/migrations/`; never edit one that has been released. Add or update tests for behaviour you change, and run `cd server && npm test` before opening a pull request. By contributing you agree that your contributions are released under the [MIT License](LICENSE).
 
 ## License
 

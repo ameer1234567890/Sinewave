@@ -10,21 +10,15 @@ let me = null;
 let settings = { version: window.SINEWAVE_VERSION, showVersionOnScreens: true };
 
 /**
- * The version in the sidebar footer, linked to the project's repository (from the server, see
- * `repository` in package.json): a released version (0.8.0) to its git tag (v0.8.0), a dev build
- * (0.0.0-dev.a1b2c3d) to its commit. A plain 0.0.0-dev (running from source), or a server with no
- * repository address, has nothing to link to.
+ * The version in the sidebar footer, linked to its release in the project's repository (from the
+ * server, see `repository` in package.json): 0.8.0 to the git tag v0.8.0. A local build
+ * (0.0.0-dev), or a server with no repository address, has nothing to link to.
  */
 function renderAppVersion() {
   const el = document.getElementById('app-version');
   const version = String(settings.version);
-  const dev = /^0\.0\.0-dev(?:\.([0-9a-f]{7,40}))?$/.exec(version);
-  const repo = settings.repoUrl;
-  const url =
-    repo &&
-    (dev
-      ? dev[1] && `${repo}/commit/${dev[1]}`
-      : /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?$/.test(version) && `${repo}/releases/tag/v${version}`);
+  const released = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?$/.test(version) && !version.startsWith('0.0.0-dev');
+  const url = settings.repoUrl && released && `${settings.repoUrl}/releases/tag/v${version}`;
   el.replaceChildren('Sinewave ');
   if (!url) return el.append(`v${version}`);
   const link = document.createElement('a');
