@@ -156,7 +156,12 @@ Sinewave has one version number for the server, the dashboard and the player, an
 
 In the repository, `player/version.js` and `server/package.json` only hold a placeholder (`0.0.0-dev`), so **don't change the version in a pull request**. A local build shows `0.0.0-dev`.
 
-To release, push a tag like `v0.8.0` (or create a release with a new tag on GitHub). Only tags publish images: the build writes `0.8.0` into the app and publishes `ghcr.io/<owner>/sinewave:0.8.0` and `:0.8`, plus `:latest` unless the tag is a pre-release such as `v0.8.0-rc.1`. A tag that isn't a version fails the build with a message instead of publishing. Online screens reload themselves after the server is updated.
+To release, push a tag like `v0.8.0` (or create a release with a new tag on GitHub). Only tags publish anything, and the **Release** workflow does two things:
+
+1. It builds the image, writing `0.8.0` into the app, and publishes `ghcr.io/<owner>/sinewave:0.8.0` and `:0.8`, plus `:latest` unless the tag is a pre-release such as `v0.8.0-rc.1`.
+2. Once the image is published, it creates the GitHub release, with the pull requests merged since the previous release as its notes (marked as a pre-release for tags like `v0.8.0-rc.1`). If you already created a release for the tag by hand, it is left as it is.
+
+A tag that isn't a version fails the build with a message instead of publishing. Online screens reload themselves after the server is updated.
 
 Choosing the number: bug fixes bump the last number (`0.4.0` to `0.4.1`), new features bump the middle one and reset the last (`0.4.1` to `0.5.0`), and the first stays `0` until Sinewave is ready for general use.
 
