@@ -1,11 +1,12 @@
 # Publishes a release when a git tag is pushed (git tag v1.2.3 && git push origin v1.2.3, or
 # create a release with a new tag on GitHub). Nothing else (branches, pull requests) publishes.
 #
-# 1. image: builds the Docker image and publishes it to GitHub Container Registry as
+# 1. tests: runs the unit tests (tests.yml). If they fail, nothing below runs.
+# 2. image: builds the Docker image and publishes it to GitHub Container Registry as
 #    ghcr.io/<owner>/sinewave:1.2.3 and :1.2, and also :latest unless the tag is a pre-release
 #    such as v1.2.3-rc.1, so :latest is always the newest release. The version shown in the
 #    dashboard and on screens comes from the tag: v1.2.3 is built as 1.2.3.
-# 2. release: once the image is published, creates the GitHub release with notes generated from
+# 3. release: once the image is published, creates the GitHub release with notes generated from
 #    the merged pull requests (marked as a pre-release for tags like v1.2.3-rc.1). A release you
 #    already created by hand for the tag is left as it is.
 name: Release
@@ -24,7 +25,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   image:
+    needs: tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
